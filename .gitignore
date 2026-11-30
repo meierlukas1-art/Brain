@@ -1,0 +1,3 @@
+# Impeccable engine binary (downloaded on first use) and per-developer config
+.claude/skills/impeccable/scripts/bin/
+.impeccable/config.local.json
