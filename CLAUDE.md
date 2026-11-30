@@ -33,6 +33,7 @@ Code style, folder layout, naming, tools, commands to build/test.
 
 Important choices and why they were made.
 
+- 2026-11-30 — Installed project skills `humanizer` (blader/humanizer @ a32f244) and `ponytail` + `ponytail-review` (DietrichGebert/ponytail @ ebd8654) in `.claude/skills/`, picked from a TikTok "top 10 Claude repos" list after reading them. Skipped the rest: design/scraping/research tools not needed until the repo has a purpose.
 - 2026-11-26 — Created CLAUDE.md as the repo's persistent memory.
 
 ## Open tasks / ideas
@@ -43,4 +44,5 @@ Important choices and why they were made.
 
 Short notes about what happened in past sessions.
 
+- 2026-11-30 — Reviewed 10 Claude skill repos from a TikTok post; installed humanizer and ponytail skills.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.
