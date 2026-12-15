@@ -10,7 +10,7 @@ const path = require('node:path');
 const PORT = 3900 + Math.floor(Math.random() * 90);
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'punkte-test-'));
-const USERS = ['kaspar', 'nuri', 'bela', 'friedi', 'lukas', 'oskar', 'josef'];
+const USERS = ['caspar', 'nuri', 'bela', 'friedi', 'lukas', 'oskar', 'josef'];
 let proc;
 const passwords = {};
 const cookies = {};
@@ -79,29 +79,29 @@ test('Alle 7 können sich einloggen und sehen dieselben Daten', async () => {
 });
 
 test('Falsches Passwort / unbekannter Benutzer wird abgelehnt', async () => {
-  assert.equal((await call('POST', '/api/login', { body: { username: 'kaspar', password: 'falsch' } })).status, 401);
+  assert.equal((await call('POST', '/api/login', { body: { username: 'caspar', password: 'falsch' } })).status, 401);
   assert.equal((await call('POST', '/api/login', { body: { username: 'niemand', password: 'x' } })).status, 401);
   assert.equal((await call('GET', '/api/state')).status, 401);
 });
 
 test('Startwerte haben die gewünschte Reihenfolge, Josef ist negativ', async () => {
   const { json } = await call('GET', '/api/state', { user: 'lukas' });
-  const order = ['kaspar', 'nuri', 'bela', 'friedi', 'lukas', 'oskar', 'josef'];
+  const order = ['caspar', 'nuri', 'bela', 'friedi', 'lukas', 'oskar', 'josef'];
   for (let i = 0; i < order.length - 1; i++)
     assert.ok(json.currencies[order[i]].value > json.currencies[order[i + 1]].value, order[i] + ' > ' + order[i + 1]);
   assert.ok(json.currencies.josef.value < 0);
 });
 
 test('Punkte geben + Score-Berechnung', async () => {
-  let r = await call('POST', '/api/give', { user: 'kaspar', body: { to: 'bela', amount: 2, reason: 'Hat geholfen' } });
+  let r = await call('POST', '/api/give', { user: 'caspar', body: { to: 'bela', amount: 2, reason: 'Hat geholfen' } });
   assert.equal(r.status, 200);
   r = await call('POST', '/api/give', { user: 'josef', body: { to: 'bela', amount: 1, reason: 'Zu spät' } });
   assert.equal(r.status, 200);
   const { json } = await call('GET', '/api/state', { user: 'oskar' });
   const bela = json.standings.find((s) => s.id === 'bela');
-  const expected = 2 * json.currencies.kaspar.value + 1 * json.currencies.josef.value;
+  const expected = 2 * json.currencies.caspar.value + 1 * json.currencies.josef.value;
   assert.equal(bela.score, Math.round(expected * 100) / 100);
-  assert.equal(bela.holdings.kaspar, 2);
+  assert.equal(bela.holdings.caspar, 2);
   assert.equal(bela.holdings.josef, 1);
   assert.equal(json.standings[0].id, 'bela');
   assert.equal(json.transactions.length, 2);
@@ -112,7 +112,7 @@ test('Punkte geben + Score-Berechnung', async () => {
 
 test('Ungültige Vergaben werden abgelehnt', async () => {
   const bad = [
-    { to: 'kaspar', amount: 1, reason: 'selbst' },
+    { to: 'caspar', amount: 1, reason: 'selbst' },
     { to: 'bela', amount: 0, reason: 'x' },
     { to: 'bela', amount: 1.5, reason: 'x' },
     { to: 'bela', amount: 101, reason: 'x' },
@@ -120,45 +120,45 @@ test('Ungültige Vergaben werden abgelehnt', async () => {
     { to: 'gibtsnicht', amount: 1, reason: 'x' },
     { to: 'bela', amount: 1, reason: 'x'.repeat(201) },
   ];
-  for (const body of bad) assert.equal((await call('POST', '/api/give', { user: 'kaspar', body })).status, 400, JSON.stringify(body));
+  for (const body of bad) assert.equal((await call('POST', '/api/give', { user: 'caspar', body })).status, 400, JSON.stringify(body));
 });
 
 test('Wert ändern skaliert den Score für alle neu', async () => {
-  let r = await call('POST', '/api/currencies/kaspar', { user: 'josef', body: { value: 10 } });
+  let r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 10 } });
   assert.equal(r.status, 200);
   const { json } = await call('GET', '/api/state', { user: 'friedi' });
-  assert.equal(json.currencies.kaspar.value, 10);
+  assert.equal(json.currencies.caspar.value, 10);
   const bela = json.standings.find((s) => s.id === 'bela');
   assert.equal(bela.score, Math.round((2 * 10 + json.currencies.josef.value) * 100) / 100);
   assert.equal(json.valueHistory[0].by, 'josef');
   assert.equal(json.valueHistory[0].oldValue, 5);
-  r = await call('POST', '/api/currencies/kaspar', { user: 'josef', body: { value: 'abc' } });
+  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 'abc' } });
   assert.equal(r.status, 400);
-  r = await call('POST', '/api/currencies/kaspar', { user: 'josef', body: { name: '' } });
+  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { name: '' } });
   assert.equal(r.status, 400);
-  r = await call('POST', '/api/currencies/kaspar', { user: 'josef', body: { value: 5, name: 'Kaspar-Punkte' } });
+  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 5, name: 'Caspar-Punkte' } });
   assert.equal(r.status, 200);
 });
 
 test('Nur der Vergeber kann zurücknehmen', async () => {
-  const { json } = await call('GET', '/api/state', { user: 'kaspar' });
-  const t = json.transactions.find((x) => x.from === 'kaspar');
+  const { json } = await call('GET', '/api/state', { user: 'caspar' });
+  const t = json.transactions.find((x) => x.from === 'caspar');
   assert.equal((await call('DELETE', '/api/transactions/' + t.id, { user: 'bela' })).status, 403);
   assert.equal((await call('DELETE', '/api/transactions/' + t.id, { user: 'lukas' })).status, 403, 'auch Admin nicht');
-  assert.equal((await call('DELETE', '/api/transactions/' + t.id, { user: 'kaspar' })).status, 200);
-  const after = await call('GET', '/api/state', { user: 'kaspar' });
+  assert.equal((await call('DELETE', '/api/transactions/' + t.id, { user: 'caspar' })).status, 200);
+  const after = await call('GET', '/api/state', { user: 'caspar' });
   assert.equal(after.json.transactions.length, 1);
 });
 
 test('Schutz: Änderungen ohne App-Header oder von fremder Seite werden blockiert', async () => {
   const noHeader = await fetch(BASE + '/api/give', {
     method: 'POST',
-    headers: { Cookie: cookies.kaspar, 'Content-Type': 'application/json' },
+    headers: { Cookie: cookies.caspar, 'Content-Type': 'application/json' },
     body: JSON.stringify({ to: 'bela', amount: 1, reason: 'x' }),
   });
   assert.equal(noHeader.status, 403);
   const foreign = await call('POST', '/api/give', {
-    user: 'kaspar', body: { to: 'bela', amount: 1, reason: 'x' }, headers: { Origin: 'https://boese.example' },
+    user: 'caspar', body: { to: 'bela', amount: 1, reason: 'x' }, headers: { Origin: 'https://boese.example' },
   });
   assert.equal(foreign.status, 403);
 });
@@ -202,7 +202,7 @@ test('Daten überleben einen Neustart', async () => {
   proc.kill();
   await new Promise((r) => setTimeout(r, 300));
   await startServer();
-  const s = await call('GET', '/api/state', { user: 'kaspar' });
+  const s = await call('GET', '/api/state', { user: 'caspar' });
   assert.equal(s.status, 200, 'Sitzung bleibt gültig');
   assert.equal(s.json.transactions.length, 1);
   assert.equal((await login('oskar', 'neuespw1')).status, 200);
@@ -212,6 +212,6 @@ test('Sitzungs-Check liefert 200 mit/ohne Login', async () => {
   const anon = await call('GET', '/api/session');
   assert.equal(anon.status, 200);
   assert.equal(anon.json.user, null);
-  const k = await call('GET', '/api/session', { user: 'kaspar' });
-  assert.equal(k.json.user, 'kaspar');
+  const k = await call('GET', '/api/session', { user: 'caspar' });
+  assert.equal(k.json.user, 'caspar');
 });

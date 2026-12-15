@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/api.test.js",
+    "test": "node --test test/api.test.js test/migration.test.js",
     "reset-password": "node scripts/reset-password.js"
   },
   "engines": {

@@ -1,14 +1,14 @@
 # ⭐ Punkte-App
 
 Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine eigenen Punkte** geben
-(Kaspar vergibt Kaspar-Punkte, Josef vergibt Josef-Punkte usw.). Jede Punktesorte hat einen eigenen,
+(Caspar vergibt Caspar-Punkte, Josef vergibt Josef-Punkte usw.). Jede Punktesorte hat einen eigenen,
 **von allen änderbaren Wert** – der Score wird immer live neu berechnet:
 
 > **Score = Σ (Anzahl Punkte × Wert)**
 
 | Person | Benutzername | Punkte | Startwert |
 |---|---|---|---|
-| 👑 Kaspar | `kaspar` | Kaspar-Punkte | ×5 |
+| 👑 Caspar | `caspar` | Caspar-Punkte | ×5 |
 | 💎 Nuri | `nuri` | Nuri-Punkte | ×3 |
 | ⭐ Bela | `bela` | Bela-Punkte | ×2 |
 | 🍀 Friedi | `friedi` | Friedi-Punkte | ×1,5 |
@@ -27,7 +27,7 @@ Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine
 - **Profile** mit Score-Aufschlüsselung, Abzeichen, erhaltenen und vergebenen Punkten.
 - **Verlauf** mit Filter nach Person.
 - Läuft auf Handy und PC, aktualisiert sich automatisch alle 15 Sekunden.
-- **Admin (Lukas):** kann vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,kaspar` änderbar.)
+- **Admin (Lukas):** kann vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,caspar` änderbar.)
 
 ## Lokal starten
 

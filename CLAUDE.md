@@ -14,7 +14,7 @@ start of every session, so anything written here is remembered next time.
 ## About this project
 
 - Name: Brain
-- Purpose: Punkte-App – Web-App, in der sich 7 Freunde (Kaspar, Nuri, Bela, Friedi, Lukas, Oskar, Josef) gegenseitig Punkte geben; jede Punktesorte hat einen von allen änderbaren Wert (Josef = Minuspunkte).
+- Purpose: Punkte-App – Web-App, in der sich 7 Freunde (Caspar, Nuri, Bela, Friedi, Lukas, Oskar, Josef) gegenseitig Punkte geben; jede Punktesorte hat einen von allen änderbaren Wert (Josef = Minuspunkte).
 - Owner: meierlukas1-art
 
 ## Preferences & working style
@@ -35,6 +35,7 @@ Code style, folder layout, naming, tools, commands to build/test.
 
 Important choices and why they were made.
 
+- 2026-12-15 — Kaspar heißt jetzt Caspar (Benutzername `caspar`); bestehende Datenbanken werden beim Start automatisch umgestellt, Login mit `kaspar` geht weiterhin.
 - 2026-12-15 — Nur wer Punkte vergeben hat, kann sie zurücknehmen (auch Admins nicht), damit niemand seine eigenen Minuspunkte löscht.
 - 2026-12-15 — Jeder darf Punktwerte ändern; Änderungen werden protokolliert. Score = Σ Anzahl × aktueller Wert.
 - 2026-12-15 — Hosting braucht dauerhaften Speicher (Volume auf /data), Empfehlung Railway.

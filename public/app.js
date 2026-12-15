@@ -14,7 +14,7 @@ const $toast = document.getElementById('toast');
 
 // ---------------------------------------------------------------- Helfer
 const LOGIN_PEOPLE = [
-  ['kaspar', 'Kaspar', '👑', '#f5b700'],
+  ['caspar', 'Caspar', '👑', '#f5b700'],
   ['nuri', 'Nuri', '💎', '#00b4d8'],
   ['bela', 'Bela', '⭐', '#2ec4b6'],
   ['friedi', 'Friedi', '🍀', '#8ac926'],
