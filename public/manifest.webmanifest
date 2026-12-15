@@ -1,0 +1,9 @@
+{
+  "name": "Punkte",
+  "short_name": "Punkte",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12121c",
+  "theme_color": "#12121c",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

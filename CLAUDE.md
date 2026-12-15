@@ -14,7 +14,7 @@ start of every session, so anything written here is remembered next time.
 ## About this project
 
 - Name: Brain
-- Purpose: _(not decided yet — fill in what this repo is for)_
+- Purpose: Punkte-App – Web-App, in der sich 7 Freunde (Kaspar, Nuri, Bela, Friedi, Lukas, Oskar, Josef) gegenseitig Punkte geben; jede Punktesorte hat einen von allen änderbaren Wert (Josef = Minuspunkte).
 - Owner: meierlukas1-art
 
 ## Preferences & working style
@@ -27,20 +27,28 @@ How the owner wants Claude to work in this repo.
 
 Code style, folder layout, naming, tools, commands to build/test.
 
-- _(none yet)_
+- Keine npm-Abhängigkeiten: nur Node.js (>=18). `server.js` = Server + API, `public/` = Oberfläche (Vanilla JS).
+- Daten in `DATA_DIR/db.json` (Standard `./data`, nicht im Git). Start: `npm start`, Tests: `npm test`.
+- Oberfläche und Texte auf Deutsch.
 
 ## Decisions
 
 Important choices and why they were made.
 
+- 2026-12-15 — Nur wer Punkte vergeben hat, kann sie zurücknehmen (auch Admins nicht), damit niemand seine eigenen Minuspunkte löscht.
+- 2026-12-15 — Jeder darf Punktwerte ändern; Änderungen werden protokolliert. Score = Σ Anzahl × aktueller Wert.
+- 2026-12-15 — Hosting braucht dauerhaften Speicher (Volume auf /data), Empfehlung Railway.
 - 2026-11-26 — Created CLAUDE.md as the repo's persistent memory.
 
 ## Open tasks / ideas
 
-- [ ] Describe the project's purpose in "About this project".
+- [x] Describe the project's purpose in "About this project".
+- [ ] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
+- [ ] Endgültige Punktwerte mit der Gruppe festlegen.
 
 ## Log
 
 Short notes about what happened in past sessions.
 
+- 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.
