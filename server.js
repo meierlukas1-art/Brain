@@ -29,7 +29,7 @@ const MAX_VALUE = 1000;
 // Die 7 Personen. Reihenfolge = Startwert (am meisten wert zuerst).
 // Die Werte sind nur Startwerte – in der App kann jeder sie ändern.
 const PEOPLE = [
-  { id: 'kaspar', name: 'Kaspar', currency: 'Kaspar-Punkte', value: 5, color: '#f5b700', emoji: '👑' },
+  { id: 'caspar', name: 'Caspar', currency: 'Caspar-Punkte', value: 5, color: '#f5b700', emoji: '👑' },
   { id: 'nuri', name: 'Nuri', currency: 'Nuri-Punkte', value: 3, color: '#00b4d8', emoji: '💎' },
   { id: 'bela', name: 'Bela', currency: 'Bela-Punkte', value: 2, color: '#2ec4b6', emoji: '⭐' },
   { id: 'friedi', name: 'Friedi', currency: 'Friedi-Punkte', value: 1.5, color: '#8ac926', emoji: '🍀' },
@@ -102,12 +102,41 @@ function saveDb() {
   fs.renameSync(tmp, DB_FILE);
 }
 
+// Umbenennungen von Benutzern (alte ID -> neue ID). Passwörter, Punkte und Verlauf bleiben erhalten.
+const RENAMES = [{ from: 'kaspar', to: 'caspar', oldCurrency: 'Kaspar-Punkte', newCurrency: 'Caspar-Punkte' }];
+
+function migrateRenames() {
+  let changed = false;
+  for (const r of RENAMES) {
+    if (!db.users[r.from] || db.users[r.to]) continue;
+    db.users[r.to] = db.users[r.from];
+    delete db.users[r.from];
+    if (db.currencies[r.from]) {
+      db.currencies[r.to] = db.currencies[r.from];
+      delete db.currencies[r.from];
+      if (db.currencies[r.to].name === r.oldCurrency) db.currencies[r.to].name = r.newCurrency;
+    }
+    for (const t of db.transactions || []) {
+      if (t.from === r.from) t.from = r.to;
+      if (t.to === r.from) t.to = r.to;
+    }
+    for (const h of db.valueHistory || []) {
+      if (h.by === r.from) h.by = r.to;
+      if (h.currency === r.from) h.currency = r.to;
+    }
+    for (const sess of Object.values(db.sessions || {})) if (sess.user === r.from) sess.user = r.to;
+    console.log(`Benutzer umbenannt: ${r.from} -> ${r.to}`);
+    changed = true;
+  }
+  return changed;
+}
+
 function loadDb() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   if (fs.existsSync(DB_FILE)) {
     db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    let changed = migrateRenames();
     // Fehlende Personen/Währungen ergänzen (z. B. nach Updates), nichts überschreiben.
-    let changed = false;
     for (const p of PEOPLE) {
       if (!db.currencies[p.id]) {
         db.currencies[p.id] = { name: p.currency, value: p.value };
@@ -347,7 +376,9 @@ async function handleApi(req, res, url) {
   // --- Login / Logout --------------------------------------------------------
   if (p === '/api/login' && method === 'POST') {
     const body = await readJson(req);
-    const username = String(body.username || '').trim().toLowerCase();
+    let username = String(body.username || '').trim().toLowerCase();
+    const alias = RENAMES.find((r) => r.from === username);
+    if (alias) username = alias.to;
     const password = String(body.password || '');
     const key = clientIp(req) + '|' + username;
     if (loginBlocked(key)) return fail(res, 429, 'Zu viele Fehlversuche. Bitte 15 Minuten warten.');
