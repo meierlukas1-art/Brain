@@ -21,7 +21,7 @@ start of every session, so anything written here is remembered next time.
 
 How the owner wants Claude to work in this repo.
 
-- _(none yet)_
+- Owner möchte nicht persönlich oder per Kaltakquise verkaufen; Geldideen ohne direkten Kundenkontakt bevorzugen (z. B. digitale Downloads).
 
 ## Conventions
 
@@ -46,12 +46,14 @@ Important choices and why they were made.
 - [x] Describe the project's purpose in "About this project".
 - [ ] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
 - [ ] Endgültige Punktwerte mit der Gruppe festlegen.
+- [ ] Haushaltsbuch 2027 (`digitale-produkte/haushaltsbuch/`) auf Etsy einstellen – vor Mitte Januar.
 - [ ] Muster-Webseite (`demo-webseiten/`) lokalen Läden zeigen, ersten Kunden finden.
 
 ## Log
 
 Short notes about what happened in past sessions.
 
+- 2026-12-16 — Owner will nicht persönlich verkaufen → digitales Produkt gebaut: Excel-Haushaltsbuch 2027 + Etsy-Titelbild + Anzeigentext (`digitale-produkte/haushaltsbuch/`).
 - 2026-12-16 — Zweite Muster-Webseite „Salon Schnittpunkt“ (Friseur mit Terminbuchung) in `demo-webseiten/friseur/`.
 - 2026-12-16 — Muster-Webseite „Bäckerei Kornfeld“ + Verkaufs-Leitfaden in `demo-webseiten/` gebaut (Idee: Webseiten für lokale Geschäfte verkaufen).
 - 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.

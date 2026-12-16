@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;width:2000px;height:1600px;background:#F6AE2D;font-family:"Libre Franklin",Arial,sans-serif;color:#1F2A33;overflow:hidden;position:relative}
+.t{position:absolute;left:110px;top:200px;width:760px}
+h1{font-size:132px;line-height:.98;margin:0 0 36px;font-weight:800;color:#1F2A33}
+p{font-size:44px;line-height:1.3;margin:0 0 40px;font-weight:500}
+ul{list-style:none;padding:0;margin:0;font-size:38px;font-weight:500}li{padding:16px 0;border-top:3px solid rgba(31,42,51,.2)}
+li b{color:#fff;background:#2F4858;border-radius:10px;padding:2px 14px;margin-right:16px;font-size:32px}
+.lap{position:absolute;left:930px;top:230px;width:960px;height:900px;background:#1F2A33;border-radius:36px;padding:34px;box-shadow:0 40px 0 rgba(0,0,0,.12)}
+.scr{background:#fff;border-radius:12px;height:100%;padding:36px 40px;overflow:hidden}
+.scr h2{margin:0 0 6px;font-size:44px;color:#2F4858}.scr small{color:#667788;font-size:22px}
+.k{display:flex;flex-wrap:wrap;gap:22px 40px;margin:30px 0}.k div{font-size:22px;color:#667788}.k b{display:block;font-size:44px;color:#2F4858}
+.bars{display:flex;align-items:flex-end;gap:14px;height:300px;border-bottom:3px solid #ddd;padding-bottom:4px}
+.bars span{flex:1;display:flex;gap:4px;align-items:flex-end;height:100%}.bars i{flex:1;background:#2E8B57;border-radius:6px 6px 0 0}.bars i+i{background:#F6AE2D}
+.m{display:flex;gap:14px;font-size:20px;color:#667788;margin-top:8px}.m span{flex:1;text-align:center}
+.cat{margin-top:26px}.row{display:flex;align-items:center;gap:16px;font-size:22px;margin:10px 0}.row span{width:250px}.row div{flex:1;height:22px;background:#EEF3F6;border-radius:11px}.row div i{display:block;height:100%;background:#F6AE2D;border-radius:11px}.row div i.o{background:#C0392B}
+.base{position:absolute;left:880px;top:1130px;width:1060px;height:50px;background:#2F4858;border-radius:0 0 40px 40px}
+.tag{position:absolute;right:110px;bottom:110px;background:#2F4858;color:#fff;font-size:44px;font-weight:800;padding:26px 44px;border-radius:999px}
+.foot{position:absolute;left:110px;bottom:120px;font-size:34px;font-weight:500}
+</style></head><body>
+<div class="t"><h1>Haushalts&shy;buch 2027</h1><p>Excel-Vorlage auf Deutsch – Budget, Sparziele und Jahresübersicht in einer Datei.</p>
+<ul><li><b>12</b>Monatsblätter mit Budgetampel</li><li><b>3</b>Diagramme, die sich selbst füllen</li><li><b>∞</b>Sparziele mit Fortschrittsbalken</li></ul></div>
+<div class="lap"><div class="scr"><h2>Jahresübersicht 2027</h2><small>Alles automatisch aus den Monatsblättern</small>
+<div class="k"><div>Einnahmen<b>27.240 €</b></div><div>Ausgaben<b>19.810 €</b></div><div>Gespart<b>7.430 €</b></div><div>Sparquote<b>27 %</b></div></div>
+<div class="bars" id="b"></div><div class="m" id="m"></div>
+<div class="cat" id="c"></div></div></div>
+<div class="base"></div>
+<div class="foot">Excel · Google Tabellen · Numbers</div>
+<div class="tag">Sofort-Download</div>
+<script>
+const e=[78,74,80,76,79,92,74,75,77,80,78,98],a=[60,55,62,52,58,70,72,50,54,57,61,85];
+b.innerHTML=e.map((v,i)=>`<span><i style="height:${v}%"></i><i style="height:${a[i]}%"></i></span>`).join('');
+m.innerHTML='Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split(' ').map(x=>`<span>${x}</span>`).join('');
+c.innerHTML=[['Lebensmittel',82],['Freizeit & Ausgehen',104],['Mobilität',64]].map(([n,v])=>`<div class="row"><span>${n}</span><div><i class="${v>100?'o':''}" style="width:${Math.min(v,100)}%"></i></div></div>`).join('');
+</script></body></html>
