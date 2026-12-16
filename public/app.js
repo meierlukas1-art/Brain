@@ -411,18 +411,23 @@ function pageRates() {
   const zero = hasNeg ? 50 : 0; // Position der Null-Linie in %
   const span = hasNeg ? 50 : 100;
   const hist = S.state.valueHistory;
+  const admin = S.state.me.isAdmin;
   return `
   <div class="grid grid-2">
     <section class="card">
       <h2>⚖️ Punktwerte</h2>
-      <p class="muted" style="margin-top:0">Die Werte sind fest eingestellt und können in der App nicht geändert werden.
+      <p class="muted" style="margin-top:0">${admin
+        ? 'Als Admin kannst nur du die Werte (Multiplikatoren) ändern. Der Score wird sofort für alle neu berechnet.'
+        : `Die Werte (Multiplikatoren) kann nur ${esc(S.state.adminNames)} ändern.`}
         <b style="color:var(--text)">Score = Σ (Anzahl Punkte × Wert)</b>. Negative Werte sind Minuspunkte.
         Den Namen einer Punktesorte darf jeder ändern.</p>
       ${ids.map((id) => `
         <form class="rate-row" data-id="${esc(id)}">
           ${avatar(id)}
           <input type="text" name="name" maxlength="40" value="${esc(cur(id).name)}" aria-label="Name">
-          <span class="rate-fixed ${cls(cur(id).value)}" title="Fester Wert">🔒 ×${fmt(cur(id).value)}</span>
+          ${admin
+            ? `<input type="number" name="value" step="0.01" min="${S.state.limits.minValue}" max="${S.state.limits.maxValue}" value="${esc(cur(id).value)}" aria-label="Wert">`
+            : `<span class="rate-fixed ${cls(cur(id).value)}" title="Nur ${esc(S.state.adminNames)} kann das ändern">🔒 ×${fmt(cur(id).value)}</span>`}
           <button class="btn sm" type="submit">Speichern</button>
         </form>`).join('')}
     </section>
@@ -463,8 +468,14 @@ function pageRates() {
 async function submitRate(form) {
   const id = form.dataset.id;
   const name = form.elements.name.value.trim();
+  const body = { name };
+  if (form.elements.value) {
+    const raw = form.elements.value.value.trim().replace(',', '.');
+    if (raw === '' || !Number.isFinite(Number(raw))) { toast('Wert muss eine Zahl sein', true); return; }
+    body.value = Number(raw);
+  }
   try {
-    const r = await api('POST', '/api/currencies/' + encodeURIComponent(id), { name });
+    const r = await api('POST', '/api/currencies/' + encodeURIComponent(id), body);
     toast(r.unchanged ? 'Nichts geändert' : `✅ ${name} gespeichert`);
     await loadState();
     render();

@@ -36,7 +36,7 @@ Code style, folder layout, naming, tools, commands to build/test.
 Important choices and why they were made.
 
 - 2026-12-16 — Tageslimit: jede Person vergibt pro Tag insgesamt max. 5 eigene Punkte (egal an wen), Reset um Mitternacht Europe/Berlin; zurückgenommene Punkte zählen nicht.
-- 2026-12-16 — Punkt-Multiplikatoren sind fest (nur im Code, `PEOPLE` in server.js) und in der App nicht änderbar; beim Start wird die DB auf diese Werte gesetzt. Namen der Punktesorten bleiben in der App änderbar.
+- 2026-12-16 — Punkt-Multiplikatoren kann in der App nur der Admin (ADMINS, Standard: lukas) ändern; Werte in der DB gelten und bleiben nach Neustarts erhalten. Namen der Punktesorten darf jeder ändern.
 - 2026-12-15 — Kaspar heißt jetzt Caspar (Benutzername `caspar`); bestehende Datenbanken werden beim Start automatisch umgestellt, Login mit `kaspar` geht weiterhin.
 - 2026-12-15 — Nur wer Punkte vergeben hat, kann sie zurücknehmen (auch Admins nicht), damit niemand seine eigenen Minuspunkte löscht.
 - 2026-12-15 — Score = Σ Anzahl × aktueller Wert (Werte ab 2026-12-16 fest, siehe oben).
@@ -53,6 +53,6 @@ Important choices and why they were made.
 
 Short notes about what happened in past sessions.
 
-- 2026-12-16 — App läuft auf Railway (mit Volume /data); Multiplikatoren in der App gesperrt.
+- 2026-12-16 — App läuft auf Railway (mit Volume /data); Multiplikatoren nur noch durch Lukas änderbar, Tageslimit 5 Punkte.
 - 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.

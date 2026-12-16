@@ -157,20 +157,37 @@ test('Tageswechsel um Mitternacht deutscher Zeit (Winter- und Sommerzeit)', () =
   assert.equal(dayKey(Date.UTC(2026, 6, 1, 22, 0)), '2026-07-02');
 });
 
-test('Punktwerte sind fest: niemand kann sie in der App ändern', async () => {
-  for (const user of ['josef', 'lukas', 'caspar']) {
-    for (const value of [10, -5, 0, '7', 'abc']) {
+test('Punktwerte: nur der Admin (Lukas) kann sie ändern', async () => {
+  for (const user of ['josef', 'caspar', 'bela', 'nuri', 'friedi', 'oskar']) {
+    for (const value of [10, -5, 0, '7']) {
       const r = await call('POST', '/api/currencies/caspar', { user, body: { value } });
       assert.equal(r.status, 403, `${user} -> ${value}`);
+      assert.match(r.json.error, /Nur Lukas/);
     }
   }
-  const r = await call('POST', '/api/currencies/josef', { user: 'josef', body: { value: 3, name: 'Hack' } });
+  let r = await call('POST', '/api/currencies/josef', { user: 'josef', body: { value: 3, name: 'Hack' } });
   assert.equal(r.status, 403);
-  const { json } = await call('GET', '/api/state', { user: 'friedi' });
+  let { json } = await call('GET', '/api/state', { user: 'friedi' });
   assert.equal(json.currencies.caspar.value, 5);
   assert.equal(json.currencies.josef.value, -2);
-  assert.equal(json.currencies.josef.name, 'Josef-Punkte');
+  assert.equal(json.currencies.josef.name, 'Josef-Punkte', 'bei abgelehnter Anfrage ändert sich gar nichts');
   assert.equal(json.valueHistory.length, 0);
+  assert.equal(json.adminNames, 'Lukas');
+
+  // Lukas darf, Score wird für alle neu berechnet
+  assert.equal((await call('POST', '/api/currencies/caspar', { user: 'lukas', body: { value: 'abc' } })).status, 400);
+  assert.equal((await call('POST', '/api/currencies/caspar', { user: 'lukas', body: { value: 5000 } })).status, 400);
+  r = await call('POST', '/api/currencies/caspar', { user: 'lukas', body: { value: 10 } });
+  assert.equal(r.status, 200);
+  ({ json } = await call('GET', '/api/state', { user: 'friedi' }));
+  assert.equal(json.currencies.caspar.value, 10);
+  const bela = json.standings.find((x) => x.id === 'bela');
+  assert.equal(bela.score, Math.round((2 * 10 + json.currencies.josef.value) * 100) / 100);
+  assert.equal(json.valueHistory[0].by, 'lukas');
+  assert.equal(json.valueHistory[0].oldValue, 5);
+  assert.equal(json.valueHistory[0].newValue, 10);
+  r = await call('POST', '/api/currencies/caspar', { user: 'lukas', body: { value: 5 } });
+  assert.equal(r.status, 200);
 });
 
 test('Namen einer Punktesorte darf man weiterhin ändern, Wert bleibt', async () => {

@@ -75,19 +75,18 @@ test('Alte Datenbank mit kaspar wird auf caspar umgestellt, Passwort bleibt gül
   assert.doesNotMatch(out2, /umbenannt/);
 });
 
-test('Beim Start werden in der Datenbank geänderte Punktwerte auf die festen Werte zurückgesetzt', async () => {
+test('Vom Admin geänderte Punktwerte bleiben nach einem Neustart erhalten', async () => {
   await stop();
   const dbFile = path.join(DATA_DIR, 'db.json');
   const db = JSON.parse(fs.readFileSync(dbFile, 'utf8'));
-  db.currencies.caspar.value = 99;
-  db.currencies.josef.value = 4;
+  db.currencies.caspar.value = 7.5;
+  db.currencies.josef.value = -3;
   db.currencies.bela.name = 'Eigener Name';
   fs.writeFileSync(dbFile, JSON.stringify(db));
-  const out = await run();
-  assert.match(out, /Punktwert caspar: 99 -> 5/);
+  await run();
   const after = JSON.parse(fs.readFileSync(dbFile, 'utf8'));
-  assert.equal(after.currencies.caspar.value, 5);
-  assert.equal(after.currencies.josef.value, -2);
+  assert.equal(after.currencies.caspar.value, 7.5);
+  assert.equal(after.currencies.josef.value, -3);
   assert.equal(after.currencies.bela.value, 2);
-  assert.equal(after.currencies.bela.name, 'Eigener Name', 'Namen bleiben erhalten');
+  assert.equal(after.currencies.bela.name, 'Eigener Name');
 });

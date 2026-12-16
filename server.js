@@ -27,10 +27,12 @@ const DAILY_LIMIT = 5;
 const MAX_AMOUNT = DAILY_LIMIT;
 const TIMEZONE = 'Europe/Berlin';
 const MAX_REASON = 200;
+const MIN_VALUE = -1000;
+const MAX_VALUE = 1000;
 
 // Die 7 Personen. Reihenfolge = Wert (am meisten wert zuerst).
-// Die Werte (Multiplikatoren) sind FEST: Sie gelten nur von hier und können in der App nicht
-// geändert werden. Beim Start wird die Datenbank automatisch auf diese Werte gesetzt.
+// Die Werte (Multiplikatoren) sind Startwerte für eine neue Datenbank. Danach kann sie NUR ein
+// Admin (ADMINS, Standard: lukas) in der App ändern; die Werte in der Datenbank gelten.
 const PEOPLE = [
   { id: 'caspar', name: 'Caspar', currency: 'Caspar-Punkte', value: 5, color: '#f5b700', emoji: '👑' },
   { id: 'nuri', name: 'Nuri', currency: 'Nuri-Punkte', value: 3, color: '#00b4d8', emoji: '💎' },
@@ -158,15 +160,10 @@ function loadDb() {
   if (fs.existsSync(DB_FILE)) {
     db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
     let changed = migrateRenames();
-    // Fehlende Personen/Währungen ergänzen (z. B. nach Updates).
-    // Die Werte kommen immer aus PEOPLE (fest), Namen bleiben wie in der Datenbank.
+    // Fehlende Personen/Währungen ergänzen (z. B. nach Updates), nichts überschreiben.
     for (const p of PEOPLE) {
       if (!db.currencies[p.id]) {
         db.currencies[p.id] = { name: p.currency, value: p.value };
-        changed = true;
-      } else if (db.currencies[p.id].value !== p.value) {
-        console.log(`Punktwert ${p.id}: ${db.currencies[p.id].value} -> ${p.value} (fester Wert)`);
-        db.currencies[p.id].value = p.value;
         changed = true;
       }
     }
@@ -247,7 +244,8 @@ function publicState(userId) {
     standings: computeStandings(),
     transactions: db.transactions.slice().reverse(),
     valueHistory: db.valueHistory.slice().reverse().slice(0, 200),
-    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON, dailyLimit: DAILY_LIMIT },
+    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON, dailyLimit: DAILY_LIMIT, minValue: MIN_VALUE, maxValue: MAX_VALUE },
+    adminNames: adminNames(),
     serverTime: Date.now(),
   };
 }
@@ -389,6 +387,10 @@ function noteLoginFail(key) {
   else e.count += 1;
 }
 
+function adminNames() {
+  return ADMINS.map((id) => (PEOPLE_BY_ID[id] ? PEOPLE_BY_ID[id].name : id)).join(' oder ');
+}
+
 function newId() {
   return Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
 }
@@ -480,17 +482,24 @@ async function handleApi(req, res, url) {
     return send(res, 200, { ok: true });
   }
 
-  // --- Namen einer Punktesorte ändern (Werte sind fest) ------------------------
+  // --- Punktesorte ändern: Name (alle), Wert/Multiplikator (nur Admins) --------
   const curMatch = p.match(/^\/api\/currencies\/([a-z]+)$/);
   if (curMatch && method === 'POST') {
     const id = curMatch[1];
     const cur = db.currencies[id];
     if (!cur || !PEOPLE_BY_ID[id]) return fail(res, 404, 'Unbekannte Punktewährung');
     const body = await readJson(req);
-    if (body.value !== undefined && Number(body.value) !== cur.value)
-      return fail(res, 403, 'Die Punktwerte sind fest und können in der App nicht geändert werden');
-    const newValue = cur.value;
+    let newValue = cur.value;
     let newName = cur.name;
+    if (body.value !== undefined) {
+      const v = Number(body.value);
+      if (typeof body.value === 'boolean' || body.value === '' || body.value === null || !Number.isFinite(v))
+        return fail(res, 400, 'Wert muss eine Zahl sein');
+      if (round2(v) !== cur.value && !ADMINS.includes(me))
+        return fail(res, 403, `Nur ${adminNames()} kann die Punktwerte ändern`);
+      if (v < MIN_VALUE || v > MAX_VALUE) return fail(res, 400, `Wert muss zwischen ${MIN_VALUE} und ${MAX_VALUE} liegen`);
+      newValue = round2(v);
+    }
     if (body.name !== undefined) {
       const n = String(body.name).trim();
       if (!n || n.length > 40) return fail(res, 400, 'Name muss 1 bis 40 Zeichen lang sein');

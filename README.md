@@ -2,11 +2,11 @@
 
 Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine eigenen Punkte** geben
 (Caspar vergibt Caspar-Punkte, Josef vergibt Josef-Punkte usw.). Jede Punktesorte hat einen eigenen,
-**festen Wert (Multiplikator)** – der Score wird immer live berechnet:
+**Wert (Multiplikator)**, den **nur der Admin (Lukas)** ändern kann – der Score wird immer live berechnet:
 
 > **Score = Σ (Anzahl Punkte × Wert)**
 
-| Person | Benutzername | Punkte | Wert |
+| Person | Benutzername | Punkte | Startwert |
 |---|---|---|---|
 | 👑 Caspar | `caspar` | Caspar-Punkte | ×5 |
 | 💎 Nuri | `nuri` | Nuri-Punkte | ×3 |
@@ -25,13 +25,13 @@ Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine
 - **Tageslimit:** Jede Person darf pro Tag insgesamt höchstens **5** ihrer eigenen Punkte vergeben (egal an wen).
   Neuer Tag ab Mitternacht deutscher Zeit. Zurückgenommene Punkte zählen nicht mit.
 - **Zurücknehmen:** Wer Punkte vergeben hat, kann sie wieder zurücknehmen (sonst niemand).
-- **Punktwerte:** Die Multiplikatoren sind fest und in der App **nicht** änderbar. Ändern geht nur im Code
-  (`PEOPLE` in `server.js`); beim nächsten Start übernimmt die Datenbank die neuen Werte. Den Namen einer
-  Punktesorte darf jeder in der App ändern (wird protokolliert).
+- **Punktwerte:** Nur der Admin (Lukas) kann die Multiplikatoren unter „Punktwerte“ ändern, alle anderen sehen
+  sie mit 🔒 (der Server lehnt Änderungen von anderen ab). Den Namen einer Punktesorte darf jeder ändern.
+  Alle Änderungen werden protokolliert und bleiben nach Neustarts erhalten.
 - **Profile** mit Score-Aufschlüsselung, Abzeichen, erhaltenen und vergebenen Punkten.
 - **Verlauf** mit Filter nach Person.
 - Läuft auf Handy und PC, aktualisiert sich automatisch alle 15 Sekunden.
-- **Admin (Lukas):** kann vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,caspar` änderbar.)
+- **Admin (Lukas):** kann Punktwerte ändern und vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,caspar` änderbar.)
 
 ## Lokal starten
 
