@@ -52,6 +52,7 @@ Important choices and why they were made.
 
 Short notes about what happened in past sessions.
 
+- 2026-12-16 — Zweite Muster-Webseite „Salon Schnittpunkt“ (Friseur mit Terminbuchung) in `demo-webseiten/friseur/`.
 - 2026-12-16 — Muster-Webseite „Bäckerei Kornfeld“ + Verkaufs-Leitfaden in `demo-webseiten/` gebaut (Idee: Webseiten für lokale Geschäfte verkaufen).
 - 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.

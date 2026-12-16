@@ -1,8 +1,10 @@
 # Webseiten für lokale Geschäfte verkaufen
 
-Muster: `baeckerei/index.html` (Bäckerei Kornfeld, alles erfunden).
-Die Seite zeigt Sortiment, Online-Vorbestellung, Öffnungszeiten mit
-„Jetzt geöffnet“-Anzeige und Kontakt, und sie funktioniert auf dem Handy.
+Muster (alles erfunden, beide funktionieren auf dem Handy):
+- `baeckerei/index.html` – Bäckerei Kornfeld: Sortiment, Online-Vorbestellung,
+  Öffnungszeiten mit „Jetzt geöffnet“-Anzeige, Kontakt.
+- `friseur/index.html` – Salon Schnittpunkt: Preisliste, Online-Terminbuchung
+  (Leistung, Friseur, Tag, freie Uhrzeit), Team, Öffnungszeiten, Kontakt.
 
 ## Wer kommt als Kunde infrage?
 Bäckerei, Café, Friseur, Kiosk, Imbiss, Nagelstudio, Fahrradladen, Sportverein,
@@ -14,7 +16,7 @@ Google-Eintrag haben.
 |---|---|---|
 | Start | 1 Seite: Infos, Öffnungszeiten, Kontakt | 150 € |
 | Standard | wie das Muster, mit Sortiment/Preisliste | 300 € |
-| Mit Bestellung | Vorbestellungen kommen wirklich an (per E-Mail) | 450 € |
+| Mit Bestellung/Buchung | Vorbestellungen oder Termine kommen wirklich an (per E-Mail) | 450 € |
 | Pflege | Änderungen an Preisen und Zeiten, Hosting | 15 €/Monat |
 
 Mit 5 Kunden in der Pflege kommen 75 € im Monat jeden Monat wieder rein.

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Schnittpunkt</title>
+<meta name="claude:search" content="Muster-Webseite für einen Friseursalon mit Preisliste, Online-Terminbuchung, Team, Öffnungszeiten und Kontakt. Besucher wählen eine Leistung, eine Friseurin oder einen Friseur, einen Tag und eine freie Uhrzeit und buchen den Termin. Dunkles Pflaumen-Violett mit Rosé und Korallenrot, illustrierter Frisierplatz mit Spiegel. Vorlage für Webseiten von Salons und Barbershops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#150d17);--ink:light-dark(#2b1b2e,#f6e6ea);--soft:light-dark(#6e5a70,#c2aec4);
+--plum:light-dark(#2b1b2e,#0d070e);--blush:light-dark(#f4cfc6,#3a2533);--card:light-dark(#fff,#221624);
+--line:light-dark(#eadde0,#3e2b40);--coral:light-dark(#e8473b,#ff7a6e);--oncoral:light-dark(#fff,#1d0b0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(42px,6vw,68px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:23px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+button,.btn{font:800 16px Manrope,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.main{background:var(--coral)!important;border-color:var(--coral)!important;color:var(--oncoral)!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#f6e6ea}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;max-width:none;padding-inline:max(5vw,16px)}
+nav b{font:400 25px "DM Serif Display",serif;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:800;white-space:nowrap;padding:10px 2px;color:inherit}
+@media(max-width:620px){nav .hide{display:none}}
+.hero{background:var(--plum);color:#f6e6ea;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .lead{font-size:clamp(18px,2vw,21px);max-width:32ch;color:#e2cdd6;margin:0 0 22px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#3d2840;border-radius:999px;padding:8px 16px;font-weight:800;margin-bottom:20px}
+.dot{width:12px;height:12px;border-radius:50%;background:#51cf66}.dot.zu{background:#ff8a65}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(28px,4vw,56px)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.cta{padding-bottom:8px}}
+/* preise */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 48px}
+.grp h3{margin:18px 0 6px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.svc span{color:var(--soft);font-size:15px}.svc b{font-size:18px;grid-row:span 2;align-self:center}
+.note{font-size:14px;color:var(--soft)}
+/* buchen */
+.book{background:var(--blush)}
+.book .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.book .in{grid-template-columns:1fr}}
+.step{margin-bottom:22px}.step h3{font-size:20px;font-family:Manrope,sans-serif;font-weight:800;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--card);border-color:var(--line);font-weight:600;font-size:15px;min-height:44px;padding:0 16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.days button{flex-direction:column;justify-content:center;line-height:1.15;padding:6px 14px;border-radius:16px;min-width:64px}
+.days small{font-size:13px;font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slots button{justify-content:center;padding:0;border-radius:12px}
+.sum{background:var(--card);border-radius:24px;padding:22px;display:grid;gap:14px;align-content:start;position:sticky;top:84px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.sum dt{color:var(--soft)}.sum dd{margin:0;font-weight:800;text-align:right}
+label{display:grid;gap:6px;font-weight:800;font-size:15px}
+input{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:var(--coral);font-weight:800;min-height:1.4em;margin:0}
+.ok{background:var(--plum);color:#f6e6ea;border-radius:16px;padding:14px 16px}.ok[hidden]{display:none}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.member svg{width:100%;height:auto;border-radius:24px;display:block;margin-bottom:12px}
+.member p{margin:0;color:var(--soft)}
+/* info */
+.info{background:var(--plum);color:#f6e6ea}
+.info .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.info .in{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 4px;border-bottom:1px solid #4a3450}td:last-child{text-align:right;font-weight:800}
+tr.today td{color:#ff9d93}tr.today td:first-child::after{content:" · heute"}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 0 6px}
+.info p{margin:0 0 16px}.info .note{color:#c2aec4}
+footer{background:#1d121f;color:#c2aec4;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Schnittpunkt</b><a class="hide" href="#preise">Preise</a><a class="hide" href="#team">Team</a><a href="#termin">Termin buchen</a></div></nav>
+
+<header class="band hero"><div class="in">
+ <div>
+  <div class="status" id="status"><span class="dot"></span><span>Öffnungszeiten werden geladen</span></div>
+  <h1>Salon Schnittpunkt</h1>
+  <p class="lead">Schnitt, Farbe und Bart in entspannter Atmosphäre. Freie Termine siehst du sofort und buchst in einer Minute.</p>
+  <div class="cta"><a class="btn main" href="#termin">Termin buchen</a><a class="btn" href="#preise">Preise ansehen</a></div>
+ </div>
+ <svg viewBox="0 0 640 440" role="img" aria-label="Illustrierter Frisierplatz mit rundem Spiegel, Friseurstuhl, Lampe und Pflanze">
+  <defs>
+   <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9e3dd"/><stop offset="1" stop-color="#d9a9b0"/></linearGradient>
+   <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a5c"/><stop offset="1" stop-color="#c2352b"/></linearGradient>
+   <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d8a93"/><stop offset=".5" stop-color="#f1eff4"/><stop offset="1" stop-color="#8d8a93"/></linearGradient>
+   <clipPath id="mc"><circle cx="330" cy="170" r="118"/></clipPath>
+  </defs>
+  <rect x="20" y="30" width="600" height="410" rx="8" fill="#3d2840"/>
+  <rect x="20" y="330" width="600" height="110" fill="#4a3150"/>
+  <g stroke="#56395c" stroke-width="2"><path d="M20 370 H620 M20 405 H620"/><path d="M120 330 V440 M260 330 V440 M400 330 V440 M540 330 V440"/></g>
+  <circle cx="330" cy="170" r="132" fill="#e0b66b"/>
+  <circle cx="330" cy="170" r="118" fill="url(#mir)"/>
+  <g clip-path="url(#mc)">
+   <path d="M230 90 L300 50 L250 260 L210 260 Z" fill="#fff" opacity=".35"/>
+   <circle cx="330" cy="200" r="40" fill="#b07a64" opacity=".5"/><path d="M285 196 q45 -70 90 0 q-10 -40 -45 -42 q-35 2 -45 42" fill="#2b1b2e" opacity=".45"/>
+   <path d="M250 300 q80 -70 160 0" fill="#c2352b" opacity=".4"/>
+  </g>
+  <rect x="200" y="300" width="260" height="22" rx="8" fill="#e8ddd6"/><rect x="200" y="316" width="260" height="8" rx="4" fill="#bfb0a8"/>
+  <g><rect x="230" y="282" width="16" height="22" rx="4" fill="#ff7a6e"/><rect x="254" y="276" width="12" height="28" rx="4" fill="#f4cfc6"/><rect x="420" y="284" width="22" height="20" rx="6" fill="#2b1b2e"/></g>
+  <path d="M332 292 l26 -16 M332 276 l26 16" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/><circle cx="328" cy="292" r="6" fill="none" stroke="#8d8a93" stroke-width="3"/><circle cx="328" cy="276" r="6" fill="none" stroke="#8d8a93" stroke-width="3"/>
+  <ellipse cx="330" cy="430" rx="120" ry="12" fill="#2b1b2e" opacity=".45"/>
+  <rect x="318" y="372" width="24" height="56" fill="url(#chrome)"/><ellipse cx="330" cy="428" rx="70" ry="10" fill="url(#chrome)"/>
+  <path d="M250 268 q80 -18 160 0 l-8 100 q-72 14 -144 0 Z" fill="url(#seat)"/>
+  <path d="M240 340 q90 -20 180 0 v30 q-90 16 -180 0 Z" fill="#c2352b"/><path d="M240 340 q90 -20 180 0" fill="none" stroke="#ff9d93" stroke-width="4"/>
+  <rect x="226" y="320" width="32" height="14" rx="7" fill="url(#chrome)"/><rect x="402" y="320" width="32" height="14" rx="7" fill="url(#chrome)"/>
+  <path d="M90 30 V120" stroke="#1d121f" stroke-width="3"/><path d="M60 150 q30 -40 60 0 Z" fill="#ff7a6e"/><ellipse cx="90" cy="150" rx="30" ry="6" fill="#ffe0a0"/>
+  <path d="M90 156 L40 330 H140 Z" fill="#ffe0a0" opacity=".12"/>
+  <rect x="520" y="270" width="56" height="62" rx="8" fill="#e8ddd6"/>
+  <g fill="#6bbf7a"><path d="M548 272 q-40 -50 -10 -90 q10 50 10 90"/><path d="M548 272 q30 -60 10 -110 q-20 50 -10 110"/><path d="M548 272 q40 -30 40 -70 q-30 20 -40 70"/></g>
+ </svg>
+</div></header>
+
+<section class="band" id="preise"><div class="in">
+ <h2>Leistungen und Preise</h2>
+ <div class="prices" id="prices"></div>
+ <p class="note">Beispielseite: Salon, Team, Adresse und Preise sind erfunden.</p>
+</div></section>
+
+<section class="band book" id="termin"><div class="in">
+ <div>
+  <h2>Termin buchen</h2>
+  <div class="step"><h3>Was dürfen wir machen?</h3><div class="chips" id="svc"></div></div>
+  <div class="step"><h3>Bei wem?</h3><div class="chips" id="who"></div></div>
+  <div class="step"><h3>Welcher Tag?</h3><div class="chips days" id="days"></div></div>
+  <div class="step"><h3>Welche Uhrzeit?</h3><div class="slots chips" id="slots"></div></div>
+ </div>
+ <form class="sum" id="form" novalidate>
+  <h3>Dein Termin</h3>
+  <dl id="dl"></dl>
+  <label for="name">Name<input id="name" autocomplete="name" placeholder="z. B. Sarah Klein"></label>
+  <label for="tel">Handynummer<input id="tel" type="tel" autocomplete="tel" placeholder="für die Erinnerung"></label>
+  <p class="err" id="err"></p>
+  <button class="main" type="submit">Verbindlich buchen</button>
+  <div class="ok" id="ok" hidden></div>
+ </form>
+</div></section>
+
+<section class="band" id="team"><div class="in">
+ <h2>Unser Team</h2>
+ <div class="team" id="teamgrid"></div>
+</div></section>
+
+<section class="band info" id="kontakt"><div class="in">
+ <div><h2>Öffnungszeiten</h2><table><tbody id="hours"></tbody></table></div>
+ <div>
+  <h2>So findest du uns</h2>
+  <p class="big">Marktgasse 7<br>12345 Musterstadt</p>
+  <p>Telefon 0123 555 0147<br>termin@salon-schnittpunkt.example</p>
+  <p>Ohne Termin? Komm gern vorbei, wir schauen, ob gerade ein Platz frei ist.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in"><span>© Salon Schnittpunkt</span><span>Impressum · Datenschutz</span><span>Muster-Webseite – auf Anfrage für deinen Salon</span></div></footer>
+
+<script>
+{
+const svcs=[
+ {g:'Damen',n:'Waschen, Schneiden, Föhnen',d:'kurzes bis mittellanges Haar',c:'Damenschnitt kurz',p:42,m:60},
+ {g:'Damen',n:'Waschen, Schneiden, Föhnen',d:'langes Haar',c:'Damenschnitt lang',p:52,m:75},
+ {g:'Damen',n:'Ansatzfarbe',c:'Ansatzfarbe',d:'inklusive Föhnen',p:55,m:90},
+ {g:'Damen',n:'Strähnen / Balayage',c:'Strähnen / Balayage',d:'Preis je nach Aufwand, ab',p:89,m:150},
+ {g:'Herren',n:'Herrenschnitt',c:'Herrenschnitt',d:'Waschen, Schneiden, Styling',p:26,m:30},
+ {g:'Herren',n:'Maschinenschnitt',c:'Maschinenschnitt',d:'eine Länge, ohne Waschen',p:16,m:30},
+ {g:'Herren',n:'Bart trimmen',c:'Bart trimmen',d:'Konturen und Pflege',p:14,m:30},
+ {g:'Kinder',n:'Kinderschnitt',c:'Kinderschnitt',d:'bis 12 Jahre',p:15,m:30}
+];
+const team=[
+ {n:'Lea',r:'Inhaberin, Farbe und Balayage',hair:'#7a3b2a',skin:'#f1c6a8',off:[3]},
+ {n:'Murat',r:'Herrenschnitte und Bart',hair:'#1d121f',skin:'#c98e6a',off:[4]},
+ {n:'Jonas',r:'Schnitte für alle, auch Kinder',hair:'#d9a441',skin:'#f3d2bb',off:[2]}
+];
+// Öffnungszeiten [auf, zu]; null = geschlossen; Index 0 = Sonntag
+const hours=[null,null,[9,18],[9,18],[9,20],[9,18],[8,14]];
+const dn=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const $=id=>document.getElementById(id);
+const eur=v=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const hm=h=>`${String(Math.floor(h)).padStart(2,'0')}:${h%1?'30':'00'}`;
+
+const groups=[...new Set(svcs.map(s=>s.g))];
+$('prices').innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3>${svcs.map((s,i)=>s.g!==g?'':`<div class="svc"><div>${s.n}</div><b>${eur(s.p)}</b><span>${s.d} · ca. ${s.m} Min.</span></div>`).join('')}</div>`).join('');
+
+const face=t=>`<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" height="200" fill="var(--blush)"/>
+ <circle cx="200" cy="40" r="60" fill="var(--coral)" opacity=".25"/>
+ <path d="M50 200 q70 -70 140 0" fill="var(--plum)"/>
+ <rect x="108" y="118" width="24" height="26" fill="${t.skin}"/>
+ <ellipse cx="120" cy="92" rx="38" ry="44" fill="${t.skin}"/>
+ <path d="M80 92 q0 -56 40 -56 q42 0 40 56 q-6 -30 -40 -30 q-30 0 -40 30" fill="${t.hair}"/>
+ <circle cx="106" cy="94" r="4" fill="#2b1b2e"/><circle cx="134" cy="94" r="4" fill="#2b1b2e"/>
+ <path d="M108 114 q12 10 24 0" fill="none" stroke="#2b1b2e" stroke-width="3" stroke-linecap="round"/></svg>`;
+$('teamgrid').innerHTML=team.map(t=>`<div class="member">${face(t)}<h3>${t.n}</h3><p>${t.r}</p><p class="note">Frei am ${t.off.map(d=>dn[d]).join(', ')}</p></div>`).join('');
+
+// Buchung
+const now=new Date();
+const dates=[];for(let i=0;dates.length<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(hours[d.getDay()])dates.push(d)}
+let st={s:4,w:0,d:0,t:null};
+const free=t=>t.off;
+function seed(a,b){let h=a*31+b*17;h=(h^(h>>3))*2654435761;return (h>>>0)%100}
+function slotList(){
+ const d=dates[st.d],[a,z]=hours[d.getDay()],m=svcs[st.s].m/60,out=[];
+ const isToday=d.toDateString()===now.toDateString(),nowH=now.getHours()+now.getMinutes()/60;
+ for(let h=a;h+m<=z;h+=0.5){
+  const busy=team[st.w].off.includes(d.getDay())||seed(d.getDate()*10+st.w,h*2)<38||(isToday&&h<nowH+1);
+  out.push({h,busy});
+ }
+ return out;
+}
+function render(){
+ $('svc').innerHTML=svcs.map((s,i)=>`<button type="button" aria-pressed="${i===st.s}" data-s="${i}">${s.c}</button>`).join('');
+ $('who').innerHTML=team.map((t,i)=>`<button type="button" aria-pressed="${i===st.w}" data-w="${i}">${t.n}</button>`).join('');
+ $('days').innerHTML=dates.map((d,i)=>`<button type="button" aria-pressed="${i===st.d}" data-d="${i}" ${team[st.w].off.includes(d.getDay())?'disabled':''}><small>${d.toLocaleDateString('de-DE',{weekday:'short'})}</small>${d.getDate()}.${d.getMonth()+1}.</button>`).join('');
+ const sl=slotList();
+ $('slots').innerHTML=sl.length&&sl.some(x=>!x.busy)?sl.map(x=>`<button type="button" aria-pressed="${x.h===st.t}" data-t="${x.h}" ${x.busy?'disabled aria-label="'+hm(x.h)+' belegt"':''}>${hm(x.h)}</button>`).join(''):'<p class="note">An diesem Tag ist leider nichts mehr frei.</p>';
+ const s=svcs[st.s],d=dates[st.d];
+ $('dl').innerHTML=`<dt>Leistung</dt><dd>${s.c}</dd><dt>Bei</dt><dd>${team[st.w].n}</dd>
+  <dt>Wann</dt><dd>${d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}${st.t!==null?', '+hm(st.t)+' Uhr':''}</dd>
+  <dt>Dauer</dt><dd>ca. ${s.m} Min.</dd><dt>Preis</dt><dd>${eur(s.p)}</dd>`;
+}
+function fixDay(){
+ if(team[st.w].off.includes(dates[st.d].getDay()))st.d=dates.findIndex(d=>!team[st.w].off.includes(d.getDay()));
+ const first=slotList().find(x=>!x.busy);st.t=first?first.h:null;
+}
+document.querySelector('.book').addEventListener('click',e=>{
+ const b=e.target.closest('button[type=button]');if(!b||b.disabled)return;
+ if(b.dataset.s)st.s=+b.dataset.s;if(b.dataset.w)st.w=+b.dataset.w;if(b.dataset.d)st.d=+b.dataset.d;
+ if(b.dataset.t){st.t=+b.dataset.t}else fixDay();
+ $('ok').hidden=true;render();
+});
+try{$('name').value=localStorage.getItem('schnitt-name')||''}catch(e){}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();$('ok').hidden=true;
+ const n=$('name').value.trim();
+ if(st.t===null){$('err').textContent='Bitte wähle eine freie Uhrzeit.';return}
+ if(!n){$('err').textContent='Bitte gib deinen Namen an.';$('name').focus();return}
+ $('err').textContent='';try{localStorage.setItem('schnitt-name',n)}catch(e){}
+ const ok=$('ok'),b=document.createElement('b');ok.textContent='';b.textContent=`Bis bald, ${n}!`;
+ ok.append(b,document.createElement('br'),`${svcs[st.s].c} bei ${team[st.w].n}, ${dates[st.d].toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})} um ${hm(st.t)} Uhr. Auf der echten Seite käme jetzt eine Bestätigung per SMS – das hier ist nur eine Vorschau.`);
+ ok.hidden=false;
+});
+
+function status(){
+ const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,o=hours[d];let open=o&&h>=o[0]&&h<o[1],txt;
+ if(open)txt=`Jetzt geöffnet, bis ${hm(o[1])} Uhr`;
+ else if(o&&h<o[0])txt=`Geschlossen, öffnet heute um ${hm(o[0])} Uhr`;
+ else{let i=1;while(!hours[(d+i)%7])i++;const nx=(d+i)%7;txt=`Geschlossen, öffnet ${i===1?'morgen':dn[nx]} um ${hm(hours[nx][0])} Uhr`}
+ $('status').innerHTML=`<span class="dot${open?'':' zu'}"></span><span>${txt}</span>`;
+ $('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${dn[i]}</td><td>${hours[i]?hm(hours[i][0])+' – '+hm(hours[i][1]):'geschlossen'}</td></tr>`).join('');
+}
+fixDay();render();status();setInterval(status,60000);
+}
+</script>
+</body>
+</html>
