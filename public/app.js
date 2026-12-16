@@ -402,14 +402,15 @@ function pageRates() {
   return `
   <div class="grid grid-2">
     <section class="card">
-      <h2>⚖️ Punktwerte einstellen</h2>
-      <p class="muted" style="margin-top:0">Jeder darf die Werte ändern. Der Score wird sofort für alle neu berechnet:
-        <b style="color:var(--text)">Score = Σ (Anzahl Punkte × Wert)</b>. Negative Werte sind Minuspunkte.</p>
+      <h2>⚖️ Punktwerte</h2>
+      <p class="muted" style="margin-top:0">Die Werte sind fest eingestellt und können in der App nicht geändert werden.
+        <b style="color:var(--text)">Score = Σ (Anzahl Punkte × Wert)</b>. Negative Werte sind Minuspunkte.
+        Den Namen einer Punktesorte darf jeder ändern.</p>
       ${ids.map((id) => `
         <form class="rate-row" data-id="${esc(id)}">
           ${avatar(id)}
           <input type="text" name="name" maxlength="40" value="${esc(cur(id).name)}" aria-label="Name">
-          <input type="number" name="value" step="0.01" min="${S.state.limits.minValue}" max="${S.state.limits.maxValue}" value="${esc(cur(id).value)}" aria-label="Wert">
+          <span class="rate-fixed ${cls(cur(id).value)}" title="Fester Wert">🔒 ×${fmt(cur(id).value)}</span>
           <button class="btn sm" type="submit">Speichern</button>
         </form>`).join('')}
     </section>
@@ -450,10 +451,8 @@ function pageRates() {
 async function submitRate(form) {
   const id = form.dataset.id;
   const name = form.elements.name.value.trim();
-  const raw = form.elements.value.value.trim().replace(',', '.');
-  if (raw === '' || !Number.isFinite(Number(raw))) { toast('Wert muss eine Zahl sein', true); return; }
   try {
-    const r = await api('POST', '/api/currencies/' + encodeURIComponent(id), { name, value: Number(raw) });
+    const r = await api('POST', '/api/currencies/' + encodeURIComponent(id), { name });
     toast(r.unchanged ? 'Nichts geändert' : `✅ ${name} gespeichert`);
     await loadState();
     render();

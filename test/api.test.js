@@ -123,20 +123,32 @@ test('Ungültige Vergaben werden abgelehnt', async () => {
   for (const body of bad) assert.equal((await call('POST', '/api/give', { user: 'caspar', body })).status, 400, JSON.stringify(body));
 });
 
-test('Wert ändern skaliert den Score für alle neu', async () => {
-  let r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 10 } });
-  assert.equal(r.status, 200);
+test('Punktwerte sind fest: niemand kann sie in der App ändern', async () => {
+  for (const user of ['josef', 'lukas', 'caspar']) {
+    for (const value of [10, -5, 0, '7', 'abc']) {
+      const r = await call('POST', '/api/currencies/caspar', { user, body: { value } });
+      assert.equal(r.status, 403, `${user} -> ${value}`);
+    }
+  }
+  const r = await call('POST', '/api/currencies/josef', { user: 'josef', body: { value: 3, name: 'Hack' } });
+  assert.equal(r.status, 403);
   const { json } = await call('GET', '/api/state', { user: 'friedi' });
-  assert.equal(json.currencies.caspar.value, 10);
-  const bela = json.standings.find((s) => s.id === 'bela');
-  assert.equal(bela.score, Math.round((2 * 10 + json.currencies.josef.value) * 100) / 100);
+  assert.equal(json.currencies.caspar.value, 5);
+  assert.equal(json.currencies.josef.value, -2);
+  assert.equal(json.currencies.josef.name, 'Josef-Punkte');
+  assert.equal(json.valueHistory.length, 0);
+});
+
+test('Namen einer Punktesorte darf man weiterhin ändern, Wert bleibt', async () => {
+  let r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { name: '' } });
+  assert.equal(r.status, 400);
+  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { name: 'Goldpunkte', value: 5 } });
+  assert.equal(r.status, 200);
+  let { json } = await call('GET', '/api/state', { user: 'friedi' });
+  assert.equal(json.currencies.caspar.name, 'Goldpunkte');
+  assert.equal(json.currencies.caspar.value, 5);
   assert.equal(json.valueHistory[0].by, 'josef');
-  assert.equal(json.valueHistory[0].oldValue, 5);
-  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 'abc' } });
-  assert.equal(r.status, 400);
-  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { name: '' } });
-  assert.equal(r.status, 400);
-  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { value: 5, name: 'Caspar-Punkte' } });
+  r = await call('POST', '/api/currencies/caspar', { user: 'josef', body: { name: 'Caspar-Punkte' } });
   assert.equal(r.status, 200);
 });
 

@@ -35,21 +35,23 @@ Code style, folder layout, naming, tools, commands to build/test.
 
 Important choices and why they were made.
 
+- 2026-12-16 — Punkt-Multiplikatoren sind fest (nur im Code, `PEOPLE` in server.js) und in der App nicht änderbar; beim Start wird die DB auf diese Werte gesetzt. Namen der Punktesorten bleiben in der App änderbar.
 - 2026-12-15 — Kaspar heißt jetzt Caspar (Benutzername `caspar`); bestehende Datenbanken werden beim Start automatisch umgestellt, Login mit `kaspar` geht weiterhin.
 - 2026-12-15 — Nur wer Punkte vergeben hat, kann sie zurücknehmen (auch Admins nicht), damit niemand seine eigenen Minuspunkte löscht.
-- 2026-12-15 — Jeder darf Punktwerte ändern; Änderungen werden protokolliert. Score = Σ Anzahl × aktueller Wert.
+- 2026-12-15 — Score = Σ Anzahl × aktueller Wert (Werte ab 2026-12-16 fest, siehe oben).
 - 2026-12-15 — Hosting braucht dauerhaften Speicher (Volume auf /data), Empfehlung Railway.
 - 2026-11-26 — Created CLAUDE.md as the repo's persistent memory.
 
 ## Open tasks / ideas
 
 - [x] Describe the project's purpose in "About this project".
-- [ ] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
+- [x] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
 - [ ] Endgültige Punktwerte mit der Gruppe festlegen.
 
 ## Log
 
 Short notes about what happened in past sessions.
 
+- 2026-12-16 — App läuft auf Railway (mit Volume /data); Multiplikatoren in der App gesperrt.
 - 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.

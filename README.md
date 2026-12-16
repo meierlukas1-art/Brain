@@ -2,11 +2,11 @@
 
 Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine eigenen Punkte** geben
 (Caspar vergibt Caspar-Punkte, Josef vergibt Josef-Punkte usw.). Jede Punktesorte hat einen eigenen,
-**von allen änderbaren Wert** – der Score wird immer live neu berechnet:
+**festen Wert (Multiplikator)** – der Score wird immer live berechnet:
 
 > **Score = Σ (Anzahl Punkte × Wert)**
 
-| Person | Benutzername | Punkte | Startwert |
+| Person | Benutzername | Punkte | Wert |
 |---|---|---|---|
 | 👑 Caspar | `caspar` | Caspar-Punkte | ×5 |
 | 💎 Nuri | `nuri` | Nuri-Punkte | ×3 |
@@ -23,7 +23,9 @@ Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine
   meiste Minuspunkte, größter Einzel-Treffer), neueste Punkte, **Rangliste je Punktesorte**.
 - **Punkte geben:** Empfänger wählen, Anzahl (1–100), Grund (Pflicht), Vorschau wie viel Score das bringt.
 - **Zurücknehmen:** Wer Punkte vergeben hat, kann sie wieder zurücknehmen (sonst niemand).
-- **Punktwerte:** Jeder kann Wert und Namen jeder Punktesorte ändern; alle Änderungen werden protokolliert.
+- **Punktwerte:** Die Multiplikatoren sind fest und in der App **nicht** änderbar. Ändern geht nur im Code
+  (`PEOPLE` in `server.js`); beim nächsten Start übernimmt die Datenbank die neuen Werte. Den Namen einer
+  Punktesorte darf jeder in der App ändern (wird protokolliert).
 - **Profile** mit Score-Aufschlüsselung, Abzeichen, erhaltenen und vergebenen Punkten.
 - **Verlauf** mit Filter nach Person.
 - Läuft auf Handy und PC, aktualisiert sich automatisch alle 15 Sekunden.

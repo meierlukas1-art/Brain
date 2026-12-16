@@ -23,11 +23,10 @@ const ADMINS = (process.env.ADMINS || 'lukas')
 const SESSION_DAYS = 60;
 const MAX_AMOUNT = 100;
 const MAX_REASON = 200;
-const MIN_VALUE = -1000;
-const MAX_VALUE = 1000;
 
-// Die 7 Personen. Reihenfolge = Startwert (am meisten wert zuerst).
-// Die Werte sind nur Startwerte – in der App kann jeder sie ändern.
+// Die 7 Personen. Reihenfolge = Wert (am meisten wert zuerst).
+// Die Werte (Multiplikatoren) sind FEST: Sie gelten nur von hier und können in der App nicht
+// geändert werden. Beim Start wird die Datenbank automatisch auf diese Werte gesetzt.
 const PEOPLE = [
   { id: 'caspar', name: 'Caspar', currency: 'Caspar-Punkte', value: 5, color: '#f5b700', emoji: '👑' },
   { id: 'nuri', name: 'Nuri', currency: 'Nuri-Punkte', value: 3, color: '#00b4d8', emoji: '💎' },
@@ -136,10 +135,15 @@ function loadDb() {
   if (fs.existsSync(DB_FILE)) {
     db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
     let changed = migrateRenames();
-    // Fehlende Personen/Währungen ergänzen (z. B. nach Updates), nichts überschreiben.
+    // Fehlende Personen/Währungen ergänzen (z. B. nach Updates).
+    // Die Werte kommen immer aus PEOPLE (fest), Namen bleiben wie in der Datenbank.
     for (const p of PEOPLE) {
       if (!db.currencies[p.id]) {
         db.currencies[p.id] = { name: p.currency, value: p.value };
+        changed = true;
+      } else if (db.currencies[p.id].value !== p.value) {
+        console.log(`Punktwert ${p.id}: ${db.currencies[p.id].value} -> ${p.value} (fester Wert)`);
+        db.currencies[p.id].value = p.value;
         changed = true;
       }
     }
@@ -214,7 +218,7 @@ function publicState(userId) {
     standings: computeStandings(),
     transactions: db.transactions.slice().reverse(),
     valueHistory: db.valueHistory.slice().reverse().slice(0, 200),
-    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON, minValue: MIN_VALUE, maxValue: MAX_VALUE },
+    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON },
     serverTime: Date.now(),
   };
 }
@@ -442,22 +446,17 @@ async function handleApi(req, res, url) {
     return send(res, 200, { ok: true });
   }
 
-  // --- Punktwerte / Namen ändern (für alle erlaubt) ----------------------------
+  // --- Namen einer Punktesorte ändern (Werte sind fest) ------------------------
   const curMatch = p.match(/^\/api\/currencies\/([a-z]+)$/);
   if (curMatch && method === 'POST') {
     const id = curMatch[1];
     const cur = db.currencies[id];
     if (!cur || !PEOPLE_BY_ID[id]) return fail(res, 404, 'Unbekannte Punktewährung');
     const body = await readJson(req);
-    let newValue = cur.value;
+    if (body.value !== undefined && Number(body.value) !== cur.value)
+      return fail(res, 403, 'Die Punktwerte sind fest und können in der App nicht geändert werden');
+    const newValue = cur.value;
     let newName = cur.name;
-    if (body.value !== undefined) {
-      const v = Number(body.value);
-      if (typeof body.value === 'boolean' || body.value === '' || body.value === null || !Number.isFinite(v))
-        return fail(res, 400, 'Wert muss eine Zahl sein');
-      if (v < MIN_VALUE || v > MAX_VALUE) return fail(res, 400, `Wert muss zwischen ${MIN_VALUE} und ${MAX_VALUE} liegen`);
-      newValue = round2(v);
-    }
     if (body.name !== undefined) {
       const n = String(body.name).trim();
       if (!n || n.length > 40) return fail(res, 400, 'Name muss 1 bis 40 Zeichen lang sein');

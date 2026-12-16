@@ -216,3 +216,4 @@ table.breakdown tfoot td { font-weight: 800; border-bottom: 0; }
   .nav .nl { display: none; }
   .nav .ns { display: inline; }
 }
+.rate-fixed { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
