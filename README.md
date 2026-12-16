@@ -2,7 +2,7 @@
 
 Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine eigenen Punkte** geben
 (Caspar vergibt Caspar-Punkte, Josef vergibt Josef-Punkte usw.). Jede Punktesorte hat einen eigenen,
-**von allen änderbaren Wert** – der Score wird immer live neu berechnet:
+**Wert (Multiplikator)**, den **nur der Admin (Lukas)** ändern kann – der Score wird immer live berechnet:
 
 > **Score = Σ (Anzahl Punkte × Wert)**
 
@@ -21,13 +21,17 @@ Web-App für 7 Freunde: Jeder hat ein eigenes Konto und kann den anderen **seine
 - **Login** für alle 7 (eigenes Passwort, änderbar unter „Ich“). Alle sehen dieselben Daten.
 - **Dashboard:** Gesamtranking (mit Wochen-Trend), Highlights (MVP der Woche, Spendabelste/r,
   meiste Minuspunkte, größter Einzel-Treffer), neueste Punkte, **Rangliste je Punktesorte**.
-- **Punkte geben:** Empfänger wählen, Anzahl (1–100), Grund (Pflicht), Vorschau wie viel Score das bringt.
+- **Punkte geben:** Empfänger wählen, Anzahl, Grund (Pflicht), Vorschau wie viel Score das bringt.
+- **Tageslimit:** Jede Person darf pro Tag insgesamt höchstens **5** ihrer eigenen Punkte vergeben (egal an wen).
+  Neuer Tag ab Mitternacht deutscher Zeit. Zurückgenommene Punkte zählen nicht mit.
 - **Zurücknehmen:** Wer Punkte vergeben hat, kann sie wieder zurücknehmen (sonst niemand).
-- **Punktwerte:** Jeder kann Wert und Namen jeder Punktesorte ändern; alle Änderungen werden protokolliert.
+- **Punktwerte:** Nur der Admin (Lukas) kann die Multiplikatoren unter „Punktwerte“ ändern, alle anderen sehen
+  sie mit 🔒 (der Server lehnt Änderungen von anderen ab). Den Namen einer Punktesorte darf jeder ändern.
+  Alle Änderungen werden protokolliert und bleiben nach Neustarts erhalten.
 - **Profile** mit Score-Aufschlüsselung, Abzeichen, erhaltenen und vergebenen Punkten.
 - **Verlauf** mit Filter nach Person.
 - Läuft auf Handy und PC, aktualisiert sich automatisch alle 15 Sekunden.
-- **Admin (Lukas):** kann vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,caspar` änderbar.)
+- **Admin (Lukas):** kann Punktwerte ändern und vergessene Passwörter zurücksetzen. (Admins per `ADMINS=lukas,caspar` änderbar.)
 
 ## Lokal starten
 

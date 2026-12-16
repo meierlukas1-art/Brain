@@ -216,3 +216,9 @@ table.breakdown tfoot td { font-weight: 800; border-bottom: 0; }
   .nav .nl { display: none; }
   .nav .ns { display: inline; }
 }
+.rate-fixed { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.daily { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); margin-bottom: 6px; font-size: 14px; }
+.daily .dots { display: flex; gap: 5px; }
+.daily .dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.daily .dots span.used { background: var(--line); }
+.daily.empty-day { color: var(--muted); }

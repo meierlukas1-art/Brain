@@ -21,13 +21,18 @@ const ADMINS = (process.env.ADMINS || 'lukas')
   .filter(Boolean);
 
 const SESSION_DAYS = 60;
-const MAX_AMOUNT = 100;
+// Jede Person darf pro Tag (deutsche Zeit, Reset um Mitternacht) insgesamt höchstens
+// DAILY_LIMIT ihrer eigenen Punkte vergeben – egal an wen.
+const DAILY_LIMIT = 5;
+const MAX_AMOUNT = DAILY_LIMIT;
+const TIMEZONE = 'Europe/Berlin';
 const MAX_REASON = 200;
 const MIN_VALUE = -1000;
 const MAX_VALUE = 1000;
 
-// Die 7 Personen. Reihenfolge = Startwert (am meisten wert zuerst).
-// Die Werte sind nur Startwerte – in der App kann jeder sie ändern.
+// Die 7 Personen. Reihenfolge = Wert (am meisten wert zuerst).
+// Die Werte (Multiplikatoren) sind Startwerte für eine neue Datenbank. Danach kann sie NUR ein
+// Admin (ADMINS, Standard: lukas) in der App ändern; die Werte in der Datenbank gelten.
 const PEOPLE = [
   { id: 'caspar', name: 'Caspar', currency: 'Caspar-Punkte', value: 5, color: '#f5b700', emoji: '👑' },
   { id: 'nuri', name: 'Nuri', currency: 'Nuri-Punkte', value: 3, color: '#00b4d8', emoji: '💎' },
@@ -60,6 +65,25 @@ function verifyPassword(password, salt, hash) {
   const candidate = crypto.scryptSync(String(password), salt, 64);
   const stored = Buffer.from(hash, 'hex');
   return stored.length === candidate.length && crypto.timingSafeEqual(stored, candidate);
+}
+
+let DAY_FORMAT = null;
+try {
+  DAY_FORMAT = new Intl.DateTimeFormat('en-CA', { timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
+} catch {
+  console.warn('Zeitzone ' + TIMEZONE + ' nicht verfügbar – Tageswechsel nach UTC+1');
+}
+// Kalendertag (JJJJ-MM-TT) in deutscher Zeit
+function dayKey(ts) {
+  if (DAY_FORMAT) return DAY_FORMAT.format(new Date(ts));
+  return new Date(ts + 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function givenToday(userId, now = Date.now()) {
+  const today = dayKey(now);
+  let n = 0;
+  for (const t of db.transactions) if (t.from === userId && dayKey(t.ts) === today) n += t.amount;
+  return n;
 }
 
 function sha256(s) {
@@ -208,13 +232,20 @@ function computeStandings(now = Date.now()) {
 
 function publicState(userId) {
   return {
-    me: { id: userId, mustChange: !!db.users[userId].mustChange, isAdmin: ADMINS.includes(userId) },
+    me: {
+      id: userId,
+      mustChange: !!db.users[userId].mustChange,
+      isAdmin: ADMINS.includes(userId),
+      givenToday: givenToday(userId),
+      remainingToday: Math.max(0, DAILY_LIMIT - givenToday(userId)),
+    },
     people: PEOPLE.map(({ id, name, color, emoji }) => ({ id, name, color, emoji })),
     currencies: db.currencies,
     standings: computeStandings(),
     transactions: db.transactions.slice().reverse(),
     valueHistory: db.valueHistory.slice().reverse().slice(0, 200),
-    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON, minValue: MIN_VALUE, maxValue: MAX_VALUE },
+    limits: { maxAmount: MAX_AMOUNT, maxReason: MAX_REASON, dailyLimit: DAILY_LIMIT, minValue: MIN_VALUE, maxValue: MAX_VALUE },
+    adminNames: adminNames(),
     serverTime: Date.now(),
   };
 }
@@ -356,6 +387,10 @@ function noteLoginFail(key) {
   else e.count += 1;
 }
 
+function adminNames() {
+  return ADMINS.map((id) => (PEOPLE_BY_ID[id] ? PEOPLE_BY_ID[id].name : id)).join(' oder ');
+}
+
 function newId() {
   return Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
 }
@@ -424,6 +459,11 @@ async function handleApi(req, res, url) {
       return fail(res, 400, `Anzahl muss eine ganze Zahl von 1 bis ${MAX_AMOUNT} sein`);
     if (!reason) return fail(res, 400, 'Bitte einen Grund angeben');
     if (reason.length > MAX_REASON) return fail(res, 400, `Grund ist zu lang (max. ${MAX_REASON} Zeichen)`);
+    const left = DAILY_LIMIT - givenToday(me);
+    if (left <= 0)
+      return fail(res, 400, `Du hast heute schon alle ${DAILY_LIMIT} Punkte vergeben. Ab Mitternacht geht's weiter!`);
+    if (amount > left)
+      return fail(res, 400, `Du kannst heute nur noch ${left} ${left === 1 ? 'Punkt' : 'Punkte'} vergeben (max. ${DAILY_LIMIT} pro Tag)`);
     const t = { id: newId(), from: me, to, amount, reason, ts: Date.now() };
     db.transactions.push(t);
     saveDb();
@@ -442,7 +482,7 @@ async function handleApi(req, res, url) {
     return send(res, 200, { ok: true });
   }
 
-  // --- Punktwerte / Namen ändern (für alle erlaubt) ----------------------------
+  // --- Punktesorte ändern: Name (alle), Wert/Multiplikator (nur Admins) --------
   const curMatch = p.match(/^\/api\/currencies\/([a-z]+)$/);
   if (curMatch && method === 'POST') {
     const id = curMatch[1];
@@ -455,6 +495,8 @@ async function handleApi(req, res, url) {
       const v = Number(body.value);
       if (typeof body.value === 'boolean' || body.value === '' || body.value === null || !Number.isFinite(v))
         return fail(res, 400, 'Wert muss eine Zahl sein');
+      if (round2(v) !== cur.value && !ADMINS.includes(me))
+        return fail(res, 403, `Nur ${adminNames()} kann die Punktwerte ändern`);
       if (v < MIN_VALUE || v > MAX_VALUE) return fail(res, 400, `Wert muss zwischen ${MIN_VALUE} und ${MAX_VALUE} liegen`);
       newValue = round2(v);
     }
@@ -593,4 +635,4 @@ function start() {
 
 if (require.main === module) start();
 
-module.exports = { start, PEOPLE, hashPassword, verifyPassword, randomPassword, DATA_DIR, DB_FILE };
+module.exports = { start, PEOPLE, dayKey, DAILY_LIMIT, hashPassword, verifyPassword, randomPassword, DATA_DIR, DB_FILE };
