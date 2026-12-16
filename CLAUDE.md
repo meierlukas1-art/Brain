@@ -46,10 +46,12 @@ Important choices and why they were made.
 - [x] Describe the project's purpose in "About this project".
 - [ ] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
 - [ ] Endgültige Punktwerte mit der Gruppe festlegen.
+- [ ] Muster-Webseite (`demo-webseiten/`) lokalen Läden zeigen, ersten Kunden finden.
 
 ## Log
 
 Short notes about what happened in past sessions.
 
+- 2026-12-16 — Muster-Webseite „Bäckerei Kornfeld“ + Verkaufs-Leitfaden in `demo-webseiten/` gebaut (Idee: Webseiten für lokale Geschäfte verkaufen).
 - 2026-12-15 — Punkte-App gebaut (Login für 7, Dashboard, Ranglisten, Punktwerte, Profile), API- und Browser-Tests grün.
 - 2026-11-26 — Repo started; GitHub connection confirmed; CLAUDE.md added.
