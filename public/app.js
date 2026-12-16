@@ -296,12 +296,19 @@ function pageGive() {
   const others = S.state.people.filter((p) => p.id !== me());
   if (S.give.to === me()) S.give.to = null;
   const myGiven = S.state.transactions.filter((t) => t.from === me()).slice(0, 10);
+  const daily = S.state.limits.dailyLimit;
+  const left = S.state.me.remainingToday;
+  if (left > 0 && Number(S.give.amount) > left) S.give.amount = left;
   return `
   <div class="grid grid-2">
     <section class="card">
       <h2>🎁 Punkte geben</h2>
       <p class="muted" style="margin-top:0">Du vergibst <b style="color:var(--text)">${esc(c.name)}</b>
         (Wert pro Punkt: <b class="${cls(c.value)}">×${fmt(c.value)}</b>).</p>
+      <div class="daily ${left === 0 ? 'empty-day' : ''}">
+        <div class="dots">${Array.from({ length: daily }, (_, i) => `<span class="${i < daily - left ? 'used' : ''}"></span>`).join('')}</div>
+        <div>${left > 0 ? `Heute noch <b>${left} von ${daily}</b> Punkten übrig` : `Heute alle <b>${daily}</b> Punkte vergeben – ab Mitternacht wieder`}</div>
+      </div>
       <form id="give-form">
         <label>An wen?</label>
         <div class="pick-grid">${others.map((p) => `
@@ -310,14 +317,14 @@ function pageGive() {
         <label for="give-amount">Wie viele?</label>
         <div class="amount-row">
           <button type="button" class="btn" data-action="amount-step" data-step="-1">−</button>
-          <input type="number" id="give-amount" min="1" max="${S.state.limits.maxAmount}" step="1" value="${esc(S.give.amount)}" inputmode="numeric">
+          <input type="number" id="give-amount" min="1" max="${Math.max(1, left)}" step="1" value="${esc(S.give.amount)}" inputmode="numeric">
           <button type="button" class="btn" data-action="amount-step" data-step="1">+</button>
-          <div class="quick">${[1, 2, 5, 10].map((n) => `<button type="button" class="btn sm" data-action="amount-set" data-n="${n}">${n}</button>`).join('')}</div>
+          <div class="quick">${Array.from({ length: daily }, (_, i) => i + 1).map((n) => `<button type="button" class="btn sm" data-action="amount-set" data-n="${n}" ${n > left ? 'disabled' : ''}>${n}</button>`).join('')}</div>
         </div>
         <label for="give-reason">Wofür?</label>
         <input type="text" id="give-reason" maxlength="${S.state.limits.maxReason}" placeholder="z. B. hat mir beim Umzug geholfen" value="${esc(S.give.reason)}">
         <div class="preview" id="give-preview"></div>
-        <button class="btn primary block" type="submit" id="give-submit">Punkte vergeben</button>
+        <button class="btn primary block" type="submit" id="give-submit" ${left === 0 ? 'disabled' : ''}>Punkte vergeben</button>
         <div class="error" id="give-err"></div>
       </form>
     </section>
@@ -334,8 +341,13 @@ function updateGivePreview() {
   const c = cur(me());
   const n = Number(S.give.amount);
   if (!S.give.to) { el.innerHTML = '<span class="muted">Wähle oben aus, wer die Punkte bekommt.</span>'; return; }
-  if (!Number.isInteger(n) || n < 1 || n > S.state.limits.maxAmount) {
-    el.innerHTML = `<span class="neg">Anzahl muss zwischen 1 und ${S.state.limits.maxAmount} liegen.</span>`;
+  const left = S.state.me.remainingToday;
+  if (left === 0) {
+    el.innerHTML = `<span class="neg">Du hast heute schon alle ${S.state.limits.dailyLimit} Punkte vergeben.</span>`;
+    return;
+  }
+  if (!Number.isInteger(n) || n < 1 || n > left) {
+    el.innerHTML = `<span class="neg">Du kannst heute noch 1 bis ${left} ${left === 1 ? 'Punkt' : 'Punkte'} vergeben.</span>`;
     return;
   }
   const v = n * c.value;
@@ -598,7 +610,7 @@ document.addEventListener('click', async (e) => {
   } else if (a === 'amount-step' || a === 'amount-set') {
     const input = document.getElementById('give-amount');
     let n = a === 'amount-set' ? Number(el.dataset.n) : (parseInt(input.value, 10) || 0) + Number(el.dataset.step);
-    n = Math.min(S.state.limits.maxAmount, Math.max(1, n));
+    n = Math.min(Math.max(1, S.state.me.remainingToday), Math.max(1, n));
     input.value = n;
     S.give.amount = n;
     updateGivePreview();

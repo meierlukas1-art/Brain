@@ -116,11 +116,45 @@ test('Ungültige Vergaben werden abgelehnt', async () => {
     { to: 'bela', amount: 0, reason: 'x' },
     { to: 'bela', amount: 1.5, reason: 'x' },
     { to: 'bela', amount: 101, reason: 'x' },
+    { to: 'bela', amount: 6, reason: 'x' },
     { to: 'bela', amount: 1, reason: '   ' },
     { to: 'gibtsnicht', amount: 1, reason: 'x' },
     { to: 'bela', amount: 1, reason: 'x'.repeat(201) },
   ];
   for (const body of bad) assert.equal((await call('POST', '/api/give', { user: 'caspar', body })).status, 400, JSON.stringify(body));
+});
+
+test('Tageslimit: max. 5 Punkte pro Person und Tag, Zurücknehmen gibt sie wieder frei', async () => {
+  const give = (amount, to = 'bela') => call('POST', '/api/give', { user: 'nuri', body: { to, amount, reason: 'Limit-Test' } });
+  const remaining = async () => (await call('GET', '/api/state', { user: 'nuri' })).json.me.remainingToday;
+  assert.equal(await remaining(), 5);
+  assert.equal((await give(3)).status, 200);
+  assert.equal(await remaining(), 2);
+  let r = await give(3, 'oskar');
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /nur noch 2 Punkte/);
+  assert.equal((await give(2, 'oskar')).status, 200);
+  assert.equal(await remaining(), 0);
+  r = await give(1, 'josef');
+  assert.equal(r.status, 400);
+  assert.match(r.json.error, /alle 5 Punkte/);
+  // andere Personen sind nicht betroffen
+  const s = await call('GET', '/api/state', { user: 'bela' });
+  assert.equal(s.json.me.remainingToday, 5);
+  assert.equal(s.json.limits.dailyLimit, 5);
+  // Zurücknehmen gibt das Kontingent frei, danach alles wieder aufräumen
+  const mine = (await call('GET', '/api/state', { user: 'nuri' })).json.transactions.filter((t) => t.from === 'nuri');
+  assert.equal(mine.length, 2);
+  for (const t of mine) assert.equal((await call('DELETE', '/api/transactions/' + t.id, { user: 'nuri' })).status, 200);
+  assert.equal(await remaining(), 5);
+});
+
+test('Tageswechsel um Mitternacht deutscher Zeit (Winter- und Sommerzeit)', () => {
+  const { dayKey } = require('../server.js');
+  assert.equal(dayKey(Date.UTC(2026, 11, 15, 22, 59)), '2026-12-15');
+  assert.equal(dayKey(Date.UTC(2026, 11, 15, 23, 0)), '2026-12-16');
+  assert.equal(dayKey(Date.UTC(2026, 6, 1, 21, 59)), '2026-07-01');
+  assert.equal(dayKey(Date.UTC(2026, 6, 1, 22, 0)), '2026-07-02');
 });
 
 test('Punktwerte sind fest: niemand kann sie in der App ändern', async () => {

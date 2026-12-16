@@ -35,6 +35,7 @@ Code style, folder layout, naming, tools, commands to build/test.
 
 Important choices and why they were made.
 
+- 2026-12-16 — Tageslimit: jede Person vergibt pro Tag insgesamt max. 5 eigene Punkte (egal an wen), Reset um Mitternacht Europe/Berlin; zurückgenommene Punkte zählen nicht.
 - 2026-12-16 — Punkt-Multiplikatoren sind fest (nur im Code, `PEOPLE` in server.js) und in der App nicht änderbar; beim Start wird die DB auf diese Werte gesetzt. Namen der Punktesorten bleiben in der App änderbar.
 - 2026-12-15 — Kaspar heißt jetzt Caspar (Benutzername `caspar`); bestehende Datenbanken werden beim Start automatisch umgestellt, Login mit `kaspar` geht weiterhin.
 - 2026-12-15 — Nur wer Punkte vergeben hat, kann sie zurücknehmen (auch Admins nicht), damit niemand seine eigenen Minuspunkte löscht.
