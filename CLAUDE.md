@@ -46,13 +46,14 @@ Important choices and why they were made.
 - [x] Describe the project's purpose in "About this project".
 - [ ] Punkte-App online stellen (Railway + Volume) und Start-Passwörter verteilen.
 - [ ] Endgültige Punktwerte mit der Gruppe festlegen.
-- [ ] Haushaltsbuch 2027 (`digitale-produkte/haushaltsbuch/`) auf Etsy einstellen – vor Mitte Januar.
+- [ ] Haushaltsbuch 2027 (`digitale-produkte/haushaltsbuch/`) und Budget Planner 2027 EN (`digitale-produkte/budget-planner-en/`) auf Etsy einstellen – vor Mitte Januar.
 - [ ] Muster-Webseite (`demo-webseiten/`) lokalen Läden zeigen, ersten Kunden finden.
 
 ## Log
 
 Short notes about what happened in past sessions.
 
+- 2026-12-16 — Englische Version „Budget Planner 2027“ (währungsneutral) + Cover + Listing-Text in `digitale-produkte/budget-planner-en/`.
 - 2026-12-16 — Owner will nicht persönlich verkaufen → digitales Produkt gebaut: Excel-Haushaltsbuch 2027 + Etsy-Titelbild + Anzeigentext (`digitale-produkte/haushaltsbuch/`).
 - 2026-12-16 — Zweite Muster-Webseite „Salon Schnittpunkt“ (Friseur mit Terminbuchung) in `demo-webseiten/friseur/`.
 - 2026-12-16 — Muster-Webseite „Bäckerei Kornfeld“ + Verkaufs-Leitfaden in `demo-webseiten/` gebaut (Idee: Webseiten für lokale Geschäfte verkaufen).
